@@ -4,16 +4,16 @@ import (
 	"math"
 	"strings"
 	"slices"
-	"fmt"
+
 	"strconv"
+	"os"
 	)
 
 
 
-func Handler(str string) {
+func Handler(readFile, writeFile string) {
+	str := handleFiles(readFile, "", "r")
 	strs := strings.Fields(str)
-	// r := []string(str)
-	fmt.Println(strs)
 	for ind, st := range strs{
 		if st == "(cap)" {
 
@@ -51,9 +51,66 @@ func Handler(str string) {
 		} else if st == "(hex)" {
 			HexToDec(strs, ind-1)
 			strs = slices.Delete(strs, ind, ind+1)
+		} else if st == "a" && strings.ContainsAny(string(strs[ind+1][0]), "aeiouh") {
+			strs[ind] = "an"
+
 		}
 	}
-fmt.Println(strs)	
+	data := handlePunctuations(strs)
+	handleFiles(writeFile, data, "w")
+}
+
+func handleFiles(file string, data string, mode string) string {
+	if mode == "r" {
+		data, err := os.ReadFile(file)
+		if err != nil{
+			panic(err)
+		}
+		text := string(data)
+		return text
+	}else {
+		bytes := []byte(data)
+		os.WriteFile(file, bytes, 0664)
+		return ""
+	}
+}
+
+
+func handlePunctuations(strs []string) string {
+	// str := string(strs)
+	fStr := ""
+	isSQuote := false	
+	for ind, str := range strs {
+		isPunc := false
+		for _, ch := range str {
+				if strings.ContainsAny(string(ch), ".!?,:;") {
+					isPunc = true
+					fStr = strings.TrimSpace(fStr)
+					fStr += string(ch)
+					if ind < len(strs)-1{
+						 fStr += " "
+					}
+					
+				}else if strings.Contains(string(ch), "'") && !isSQuote {
+					isSQuote = true
+					isPunc = true
+					fStr += string(ch)
+				} else if strings.Contains(string(ch), "'") && isSQuote {
+					fStr = strings.TrimSpace(fStr)
+					fStr += string(ch)
+					isSQuote = false
+				}else {
+					isPunc = false
+					fStr += string(ch)
+				}
+			}
+	
+			if !isPunc && ind < len(strs)-1{
+				fStr +=" "
+			}
+
+	}
+	return fStr
 }
 
 
