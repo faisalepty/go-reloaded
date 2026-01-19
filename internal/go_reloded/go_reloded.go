@@ -146,6 +146,9 @@ func BinToDec(strs []string, ind int) {
 }
 
 func HanldeCap(strs []string, turns int, curr_ind int) {
+	if turns == 0 {
+		strs[curr_ind] = string((strs[curr_ind][0] - 'a') + 'A') + strs[curr_ind][1:]
+	} else {
 		for turns > 0{
 			if rune(strs[curr_ind][0]) >= 'a' && rune(strs[curr_ind][0]) <= 'z' {
 
@@ -156,34 +159,42 @@ func HanldeCap(strs []string, turns int, curr_ind int) {
 			turns-- 
 			curr_ind--
 		}
-
+	}
 }
 
 func HanldeUp(strs []string, turns int, curr_ind int) {
-	for turns > 0 {
-		r := []rune(strs[curr_ind])
-		for i, ch := range r {
-			if ch >= 'a' && ch <= 'z' {
-				r[i] = (ch - 'a') + 'A'
+	if turns == 0 {
+		strs[curr_ind] = string((strs[curr_ind][0] - 'a') + 'A') + strs[curr_ind][1:]
+	} else {
+		for turns > 0 {
+			r := []rune(strs[curr_ind])
+			for i, ch := range r {
+				if ch >= 'a' && ch <= 'z' {
+					r[i] = (ch - 'a') + 'A'
+				}
 			}
+			strs[curr_ind] = string(r)
+			turns-- 
+			curr_ind--
 		}
-		strs[curr_ind] = string(r)
-		turns-- 
-		curr_ind--
 	}
 }
 
 func HanldeLow(strs []string, turns int, curr_ind int) {
-	for turns > 0 {
-		r := []rune(strs[curr_ind])
-		for i, ch := range r {
-			if ch >= 'A' && ch <= 'Z' {
-				r[i] = (ch - 'A') + 'a'
+	if turns == 0 {
+		strs[curr_ind] = string((strs[curr_ind][0] - 'a') + 'A') + strs[curr_ind][1:]
+	} else {
+		for turns > 0 {
+			r := []rune(strs[curr_ind])
+			for i, ch := range r {
+				if ch >= 'A' && ch <= 'Z' {
+					r[i] = (ch - 'A') + 'a'
+				}
 			}
+			strs[curr_ind] = string(r)
+			turns-- 
+			curr_ind--
 		}
-		strs[curr_ind] = string(r)
-		turns-- 
-		curr_ind--
 	}
 }
 
