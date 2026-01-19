@@ -117,7 +117,7 @@ func handlePunctuations(strs []string) string {
 func HexToDec(strs []string, ind int) {
 	hex := strs[ind]
 	dec := 0
-	hex_map := "123456789ABCDEF"
+	hex_map := "123456789abcdef"
 	hex_ind := 0
 	for i := (len(hex) - 1); i >= 0; i-- {
 		for ind, ch := range hex_map {
@@ -146,8 +146,13 @@ func BinToDec(strs []string, ind int) {
 }
 
 func HanldeCap(strs []string, turns int, curr_ind int) {
-		for turns >= 0{
+		for turns > 0{
+			if rune(strs[curr_ind][0]) >= 'a' && rune(strs[curr_ind][0]) <= 'z' {
+
+			
 			strs[curr_ind] = string((strs[curr_ind][0] - 'a') + 'A') + strs[curr_ind][1:]
+			
+			}
 			turns-- 
 			curr_ind--
 		}
@@ -155,7 +160,7 @@ func HanldeCap(strs []string, turns int, curr_ind int) {
 }
 
 func HanldeUp(strs []string, turns int, curr_ind int) {
-	for turns >= 0 {
+	for turns > 0 {
 		r := []rune(strs[curr_ind])
 		for i, ch := range r {
 			if ch >= 'a' && ch <= 'z' {
@@ -169,7 +174,7 @@ func HanldeUp(strs []string, turns int, curr_ind int) {
 }
 
 func HanldeLow(strs []string, turns int, curr_ind int) {
-	for turns >= 0 {
+	for turns > 0 {
 		r := []rune(strs[curr_ind])
 		for i, ch := range r {
 			if ch >= 'A' && ch <= 'Z' {
